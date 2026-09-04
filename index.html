@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sagar Ramesh Dhadke | IoT Engineer, Robotics Developer & Embedded Systems</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Portfolio of Sagar Ramesh Dhadke - IoT Engineer, Robotics Developer, and B.Tech ECE undergraduate at Rustamji Institute of Technology (RJIT). Specialist in ESP32, Arduino, real-time telemetry, and autonomous robotics. 2x podium winner at IIT Patna CELESTA.">
+  <meta name="keywords" content="Sagar Ramesh Dhadke, Sagar Dhadke, IoT Engineer, Embedded Systems, Robotics, ESP32, Arduino, Rustamji Institute of Technology, IIT Patna CELESTA, Circuit Design, Python, Indore, Gwalior">
+  <meta name="author" content="Sagar Ramesh Dhadke">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sagar Ramesh Dhadke | IoT Engineer & Robotics Specialist">
+  <meta property="og:description" content="Explore real-time IoT hardware systems, autonomous robotics, and embedded innovations by Sagar Ramesh Dhadke.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/weather_station.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Backgrounds -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Interactive Constellation / Circuit Canvas -->
+  <canvas id="circuit-canvas"></canvas>
+
+  <div class="content-wrapper">
+
+    <!-- ====================================================================
+         NAVBAR
+         ==================================================================== -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <a href="#hero" class="nav-brand" id="nav-brand-logo">
+          <div class="brand-chip">SRD</div>
+          <div class="brand-text">
+            <span class="brand-name">Sagar Dhadke</span>
+            <span class="brand-role">IoT Engineer // RJIT</span>
+          </div>
+        </a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#about" class="nav-link">About & Specs</a></li>
+          <li><a href="#simulator" class="nav-link">ESP32 Lab</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#achievements" class="nav-link">Honors</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="sfx-toggle" class="sfx-toggle-btn active" title="Toggle audio feedback">
+            <span class="sfx-icon">🔊</span> SFX: ON
+          </button>
+          <a href="#contact" class="btn btn-primary btn-sm" id="nav-cta-btn">Connect</a>
+          <button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="Toggle Menu">☰</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-beacon">
+            <span class="beacon-dot"></span>
+            <span>AVAILABLE FOR IOT & EMBEDDED ROLES • RJIT '27</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <br>
+            <span class="hero-name-gradient">Sagar Ramesh Dhadke</span>
+          </h1>
+
+          <div class="hero-dynamic-role">
+            <span id="hero-typing-role">IoT & Embedded Systems Engineer</span>
+            <span class="typed-cursor"></span>
+          </div>
+
+          <p class="hero-bio">
+            Electronics & Communication Engineering undergraduate at <strong>Rustamji Institute of Technology (RJIT)</strong>. Specializing in hardware-software co-design, real-time sensor processing with <strong>ESP32 & Arduino</strong>, and autonomous robotics with a <strong>double podium victory at IIT Patna CELESTA</strong>.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary" id="hero-explore-btn">
+              <span>Explore Projects</span>
+              <span>→</span>
+            </a>
+            <a href="#simulator" class="btn btn-secondary" id="hero-lab-btn">
+              <span>⚡ Launch ESP32 Lab</span>
+            </a>
+            <a href="#contact" class="btn btn-outline" id="hero-contact-btn">
+              <span>Direct Connect</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <div class="metric-number">06<span class="metric-accent">+</span></div>
+              <div class="metric-label">Engineering Systems</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-number">02<span class="metric-accent">x</span></div>
+              <div class="metric-label">IIT Patna Podium Awards</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-number">100<span class="metric-accent">%</span></div>
+              <div class="metric-label">Real-Time Co-Design</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-frame">
+            <div class="avatar-img-wrapper">
+              <img src="assets/sagar_profile.jpg" alt="Sagar Ramesh Dhadke - IoT Engineer" class="avatar-img" id="hero-avatar-img">
+            </div>
+            <div class="avatar-badge-floating">
+              <div class="badge-icon-box">🏆</div>
+              <div>
+                <div class="badge-text-title">IIT Patna Award Winner</div>
+                <div class="badge-text-sub">CELESTA 2024 (2nd & 3rd)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT & HARDWARE SPECS
+         ==================================================================== -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">System Profile // Core Architecture</span>
+          <h2 class="section-title">Hardware-Software Co-Design Engineer</h2>
+          <p class="section-subtitle">
+            Bridging physical electronics with intelligent software layers. From breadboard circuit prototyping to firmware programming and cloud telemetry.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Bio & Background Card -->
+          <div class="about-card">
+            <div class="card-heading-box">
+              <span class="card-icon">⚡</span>
+              <h3 class="card-title">Engineering Background</h3>
+            </div>
+            <p class="bio-paragraph">
+              I am an Electronics and Communication Engineering student at <strong>Rustamji Institute of Technology (RJIT), Gwalior</strong> (Batch of 2023–2027), originally from Indore, Madhya Pradesh.
+            </p>
+            <p class="bio-paragraph">
+              My engineering focus lies in architecting end-to-end real-time embedded systems. I build responsive automation with the ESP32 and Arduino, integrating sensors, designing circuits, and creating autonomous machines that react precisely to real-world environments.
+            </p>
+
+            <ul class="quick-facts-list">
+              <li class="fact-item">
+                <span class="fact-bullet">▪</span>
+                <div>
+                  <strong>B.Tech in ECE:</strong> Rustamji Institute of Technology, Gwalior (2023 – 2027)
+                </div>
+              </li>
+              <li class="fact-item">
+                <span class="fact-bullet">▪</span>
+                <div>
+                  <strong>Senior Secondary (Class XII):</strong> PM SHRI Kendriya Vidyalaya No. 2 BSF, Indore (2023)
+                </div>
+              </li>
+              <li class="fact-item">
+                <span class="fact-bullet">▪</span>
+                <div>
+                  <strong>Secondary (Class X):</strong> PM SHRI Kendriya Vidyalaya No. 2 BSF, Indore (2021)
+                </div>
+              </li>
+              <li class="fact-item">
+                <span class="fact-bullet">▪</span>
+                <div>
+                  <strong>Languages Spoken:</strong>
+                  <div class="language-pills">
+                    <span class="lang-pill">English</span>
+                    <span class="lang-pill">Hindi</span>
+                    <span class="lang-pill">Marathi</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Hardware Specs Card -->
+          <div class="about-card">
+            <div class="card-heading-box">
+              <span class="card-icon">🔬</span>
+              <h3 class="card-title">Hardware & Protocol Specs</h3>
+            </div>
+            
+            <div class="specs-container">
+              <div class="spec-category-box">
+                <div class="spec-label">
+                  <span>Microcontrollers & Processing</span>
+                  <span>SOC</span>
+                </div>
+                <div class="spec-tags-wrapper">
+                  <span class="spec-tag">ESP32 Dual-Core (Xtensa)</span>
+                  <span class="spec-tag">Arduino Uno / Nano</span>
+                  <span class="spec-tag">STM32 / F405 Avionics</span>
+                  <span class="spec-tag">Hardware Interrupts</span>
+                </div>
+              </div>
+
+              <div class="spec-category-box">
+                <div class="spec-label">
+                  <span>Communication Protocols & Bus</span>
+                  <span>I/O</span>
+                </div>
+                <div class="spec-tags-wrapper">
+                  <span class="spec-tag">Wi-Fi (802.11 b/g/n)</span>
+                  <span class="spec-tag">BLE / Bluetooth</span>
+                  <span class="spec-tag">I2C Two-Wire</span>
+                  <span class="spec-tag">SPI High-Speed</span>
+                  <span class="spec-tag">UART Serial</span>
+                  <span class="spec-tag">MQTT / HTTP REST</span>
+                </div>
+              </div>
+
+              <div class="spec-category-box">
+                <div class="spec-label">
+                  <span>Sensor & Actuator Interfacing</span>
+                  <span>ADC/PWM</span>
+                </div>
+                <div class="spec-tags-wrapper">
+                  <span class="spec-tag">DHT22 Temp & Humidity</span>
+                  <span class="spec-tag">Capacitive Soil Moisture</span>
+                  <span class="spec-tag">MQ-2 / Gas Sensors</span>
+                  <span class="spec-tag">TCRT5000 IR Line Arrays</span>
+                  <span class="spec-tag">Electret Sound Modules</span>
+                  <span class="spec-tag">Optical Isolated Relays</span>
+                  <span class="spec-tag">DC & Brushless Motor ESC</span>
+                </div>
+              </div>
+
+              <div class="spec-category-box">
+                <div class="spec-label">
+                  <span>Software, EDA & Simulation</span>
+                  <span>IDE/CAD</span>
+                </div>
+                <div class="spec-tags-wrapper">
+                  <span class="spec-tag">Python</span>
+                  <span class="spec-tag">C / C++ (Embedded)</span>
+                  <span class="spec-tag">Arduino IDE</span>
+                  <span class="spec-tag">Proteus Design Suite</span>
+                  <span class="spec-tag">MATLAB (Basic)</span>
+                  <span class="spec-tag">VS Code</span>
+                  <span class="spec-tag">Git</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE ESP32 TELEMETRY SIMULATOR
+         ==================================================================== -->
+    <section class="lab-section" id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Simulation // Hardware Sandbox</span>
+          <h2 class="section-title">ESP32 Live Telemetry Lab</h2>
+          <p class="section-subtitle">
+            Experience real-time hardware telemetry in your browser! Adjust simulated environmental sensors, trigger GPIO relays, and watch live serial monitor logs stream at 115200 baud.
+          </p>
+        </div>
+
+        <div class="lab-panel">
+          <!-- Lab Header -->
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <div class="mcu-chip-icon">⚡</div>
+              <div>
+                <span class="lab-title-text">ESP-WROOM-32 Virtual Testbench</span>
+              </div>
+            </div>
+
+            <div class="lab-telemetry-meta">
+              <div class="telemetry-stat">Status: <span>ONLINE (STA)</span></div>
+              <div class="telemetry-stat">Clock: <span>240 MHz</span></div>
+              <div class="telemetry-stat">Baud: <span>115200</span></div>
+              <div class="txrx-lights">
+                <div class="txrx-led">
+                  <span class="led-indicator" id="led-tx"></span> TX
+                </div>
+                <div class="txrx-led">
+                  <span class="led-indicator" id="led-rx"></span> RX
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab Body -->
+          <div class="lab-body">
+            <!-- Left: Sensor Controls -->
+            <div class="controls-column">
+              <div class="controls-heading">
+                <span>Simulated Sensor Probes</span>
+                <span>Preset Modes:</span>
+              </div>
+
+              <div class="sensor-presets">
+                <button class="preset-btn" id="preset-standard">Standard Room</button>
+                <button class="preset-btn" id="preset-storm">Rain Storm</button>
+                <button class="preset-btn" id="preset-gas">Gas Hazard Test</button>
+              </div>
+
+              <!-- Temperature Sensor Slider -->
+              <div class="sensor-control-card">
+                <div class="sensor-control-top">
+                  <span class="sensor-name">🌡️ DHT22 Ambient Temperature</span>
+                  <span class="sensor-readout" id="temp-val">26.4 °C</span>
+                </div>
+                <input type="range" min="15" max="50" step="0.5" value="26.4" class="cyber-slider" id="temp-slider">
+              </div>
+
+              <!-- Humidity Sensor Slider -->
+              <div class="sensor-control-card">
+                <div class="sensor-control-top">
+                  <span class="sensor-name">💧 DHT22 Relative Humidity</span>
+                  <span class="sensor-readout" id="hum-val">54 %</span>
+                </div>
+                <input type="range" min="20" max="98" step="1" value="54" class="cyber-slider" id="hum-slider">
+              </div>
+
+              <!-- Soil Moisture Slider -->
+              <div class="sensor-control-card">
+                <div class="sensor-control-top">
+                  <span class="sensor-name">🌱 Capacitive Soil Probe</span>
+                  <span class="sensor-readout" id="soil-val">65 %</span>
+                </div>
+                <input type="range" min="0" max="100" step="1" value="65" class="cyber-slider" id="soil-slider">
+              </div>
+
+              <!-- MQ-2 Gas Slider -->
+              <div class="sensor-control-card">
+                <div class="sensor-control-top">
+                  <span class="sensor-name">☣️ MQ-2 Combustible Gas</span>
+                  <span class="sensor-readout" id="gas-val">145 PPM</span>
+                </div>
+                <input type="range" min="50" max="1000" step="10" value="145" class="cyber-slider" id="gas-slider">
+              </div>
+
+              <!-- Action Toggles -->
+              <div class="actions-grid">
+                <!-- Clap Sensor Trigger -->
+                <div class="toggle-card" id="clap-trigger-btn">
+                  <div class="toggle-label">
+                    <span>👏 Trigger Sound Clap</span>
+                    <span class="toggle-sub" id="sound-feedback-tag">Acoustic Pulse (Clap)</span>
+                  </div>
+                  <div class="btn btn-primary btn-sm" style="padding: 4px 10px; font-size: 11px;">
+                    Trigger
+                  </div>
+                </div>
+
+                <!-- GPIO 2 Builtin LED -->
+                <div class="toggle-card" id="gpio-led-toggle">
+                  <div class="toggle-label">
+                    <span>💡 GPIO 02 Status LED</span>
+                    <span class="toggle-sub">Builtin Onboard LED</span>
+                  </div>
+                  <div class="toggle-switch-box">
+                    <span class="toggle-knob"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Serial Console Terminal -->
+            <div class="console-column">
+              <div class="console-topbar">
+                <div class="terminal-dots">
+                  <span class="t-dot red"></span>
+                  <span class="t-dot yellow"></span>
+                  <span class="t-dot green"></span>
+                </div>
+                <div>COM3: /dev/ttyUSB0 (115200 8-N-1)</div>
+                <button class="preset-btn" id="clear-console-btn">Clear</button>
+              </div>
+
+              <div class="console-output" id="console-output">
+                <!-- Streamed entries will be appended here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECTS SECTION
+         ==================================================================== -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portfolio Showcase // Hardware & Systems</span>
+          <h2 class="section-title">Engineered Solutions & Robotics</h2>
+          <p class="section-subtitle">
+            A selection of embedded systems, wireless IoT monitors, and autonomous competition machines built from the circuit level up.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-tabs-wrapper">
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All Projects (6)</button>
+            <button class="filter-btn" data-filter="iot">IoT & Sensors (3)</button>
+            <button class="filter-btn" data-filter="robotics">Robotics & UAV (3)</button>
+            <button class="filter-btn" data-filter="embedded">Embedded Automation (2)</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-container">
+          
+          <!-- Project 1: Weather Station -->
+          <div class="project-card" data-category="iot">
+            <div class="project-img-container">
+              <img src="assets/weather_station.jpg" alt="IoT Weather Station using ESP32" class="project-img">
+              <div class="project-category-tag">IoT & Sensors</div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">IoT Weather Station using ESP32</h3>
+              <p class="project-desc">
+                Designed and implemented an IoT-based weather monitoring system to measure temperature, humidity, and soil moisture in real-time with integrated OLED and cloud syncing.
+              </p>
+              <div class="project-stack-tags">
+                <span class="stack-tag">ESP32</span>
+                <span class="stack-tag">DHT22</span>
+                <span class="stack-tag">Soil Moisture</span>
+                <span class="stack-tag">MQTT/HTTP</span>
+                <span class="stack-tag">I2C OLED</span>
+              </div>
+              <div class="project-card-footer">
+                <button class="modal-trigger-btn" data-open-modal="weather">
+                  <span>Inspect Hardware Specs</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Line Follower Robot (IIT Patna 2nd Prize) -->
+          <div class="project-card" data-category="robotics">
+            <div class="project-img-container">
+              <img src="assets/line_follower.jpg" alt="Autonomous Line Follower Robot" class="project-img">
+              <div class="project-award-badge">🥈 2nd Prize @ IIT Patna</div>
+              <div class="project-category-tag">Robotics & Embedded</div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Autonomous Line Follower Robot</h3>
+              <p class="project-desc">
+                Engineered an autonomous high-speed competition robot capable of following complex curved paths using an optical sensor array and high-frequency discrete PID control logic.
+              </p>
+              <div class="project-stack-tags">
+                <span class="stack-tag">Robotics</span>
+                <span class="stack-tag">Embedded C</span>
+                <span class="stack-tag">PID Algorithm</span>
+                <span class="stack-tag">TCRT5000 IR</span>
+                <span class="stack-tag">Motor Driver</span>
+              </div>
+              <div class="project-card-footer">
+                <button class="modal-trigger-btn" data-open-modal="line_follower">
+                  <span>Inspect Hardware Specs</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: RC Boat (IIT Patna 3rd Prize) -->
+          <div class="project-card" data-category="robotics">
+            <div class="project-img-container">
+              <img src="assets/rc_boat.jpg" alt="High-Speed Remote Controlled RC Boat" class="project-img">
+              <div class="project-award-badge">🥉 3rd Prize @ IIT Patna</div>
+              <div class="project-category-tag">Robotics & Marine</div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Remote-Controlled RC Boat</h3>
+              <p class="project-desc">
+                Designed and fabricated a remote-controlled boat with aerodynamic hydrodynamic hull, precision rudder navigation, and speed control systems for aquatic tournaments.
+              </p>
+              <div class="project-stack-tags">
+                <span class="stack-tag">Robotics</span>
+                <span class="stack-tag">Brushless ESC</span>
+                <span class="stack-tag">RF 2.4GHz</span>
+                <span class="stack-tag">Servos</span>
+                <span class="stack-tag">Hydrodynamics</span>
+              </div>
+              <div class="project-card-footer">
+                <button class="modal-trigger-btn" data-open-modal="rc_boat">
+                  <span>Inspect Hardware Specs</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Customized UAV Drone -->
+          <div class="project-card" data-category="robotics">
+            <div class="project-img-container">
+              <img src="assets/uav_drone.jpg" alt="Customized UAV Quadcopter Drone" class="project-img">
+              <div class="project-category-tag">Avionics & Robotics</div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">UAV Drone (Customized)</h3>
+              <p class="project-desc">
+                Built and customized a multirotor UAV drone equipped with remote telemetry control and stable flight capability. Tested control algorithms and basic aerodynamics.
+              </p>
+              <div class="project-stack-tags">
+                <span class="stack-tag">UAV Avionics</span>
+                <span class="stack-tag">F405 Flight Controller</span>
+                <span class="stack-tag">Brushless Motors</span>
+                <span class="stack-tag">Telemetry</span>
+                <span class="stack-tag">LiPo Power</span>
+              </div>
+              <div class="project-card-footer">
+                <button class="modal-trigger-btn" data-open-modal="uav_drone">
+                  <span>Inspect Hardware Specs</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Sound Detection System -->
+          <div class="project-card" data-category="embedded">
+            <div class="project-img-container">
+              <img src="assets/sound_detector.jpg" alt="Real-Time Sound Detection System" class="project-img">
+              <div class="project-category-tag">Embedded Systems</div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Sound Detection System</h3>
+              <p class="project-desc">
+                Developed a real-time acoustic signal detection system for clap and transient noise recognition with GPIO-based automation logic for appliance switching.
+              </p>
+              <div class="project-stack-tags">
+                <span class="stack-tag">ESP32</span>
+                <span class="stack-tag">Microphone Sensor</span>
+                <span class="stack-tag">GPIO Automation</span>
+                <span class="stack-tag">Interrupts</span>
+                <span class="stack-tag">Relay Actuator</span>
+              </div>
+              <div class="project-card-footer">
+                <button class="modal-trigger-btn" data-open-modal="sound_detector">
+                  <span>Inspect Hardware Specs</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: Gas Detection System -->
+          <div class="project-card" data-category="iot">
+            <div class="project-img-container">
+              <img src="assets/gas_detector.jpg" alt="IoT Gas & Smoke Safety Detection System" class="project-img">
+              <div class="project-category-tag">IoT Safety</div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Gas Detection System</h3>
+              <p class="project-desc">
+                Engineered an intelligent hazard detection module to detect combustible gas, smoke, and alcohol. Implemented a real-time alert buzzer and cloud notification mechanism.
+              </p>
+              <div class="project-stack-tags">
+                <span class="stack-tag">IoT</span>
+                <span class="stack-tag">MQ Gas Sensors</span>
+                <span class="stack-tag">ESP32</span>
+                <span class="stack-tag">Buzzer Alert</span>
+                <span class="stack-tag">Safety Automation</span>
+              </div>
+              <div class="project-card-footer">
+                <button class="modal-trigger-btn" data-open-modal="gas_detector">
+                  <span>Inspect Hardware Specs</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACHIEVEMENTS & HONORS SPOTLIGHT
+         ==================================================================== -->
+    <section class="achievements-section" id="achievements">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">National Recognition // Tournament Podiums</span>
+          <h2 class="section-title">Honors & Achievements</h2>
+          <p class="section-subtitle">
+            Demonstrating competitive engineering prowess, leadership, and technical rigor on premier national stages.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <!-- Award 1 -->
+          <div class="achievement-card">
+            <div class="trophy-badge">🥈</div>
+            <div class="achievement-rank">2nd Prize Winner</div>
+            <h3 class="achievement-title">CELESTA, IIT Patna (2024)</h3>
+            <p class="achievement-desc">
+              Secured 2nd Prize at IIT Patna’s premier techno-management festival for designing, assembling, and programming an ultra-responsive Autonomous Line Follower Robot.
+            </p>
+          </div>
+
+          <!-- Award 2 -->
+          <div class="achievement-card">
+            <div class="trophy-badge">🥉</div>
+            <div class="achievement-rank">3rd Prize Winner</div>
+            <h3 class="achievement-title">CELESTA, IIT Patna (2024)</h3>
+            <p class="achievement-desc">
+              Secured 3rd Prize at IIT Patna for designing and piloting a custom aerodynamic Remote-Controlled (RC) Boat engineered with precision steering and high-speed stability.
+            </p>
+          </div>
+
+          <!-- Award 3 -->
+          <div class="achievement-card">
+            <div class="trophy-badge cyan-variant">🎙️</div>
+            <div class="achievement-rank" style="color: var(--cyan-core);">Technical Leadership</div>
+            <h3 class="achievement-title">IEEE MPCON 2026 Moderator</h3>
+            <p class="achievement-desc">
+              Served as official Moderator at the IEEE MPCON conference, contributing to technical event coordination, panel discussions, and research paper session facilitation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EXPERIENCE & LEADERSHIP TIMELINE
+         ==================================================================== -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Engineering Journey // Roles & Teams</span>
+          <h2 class="section-title">Experience & Leadership</h2>
+          <p class="section-subtitle">
+            Collaborative hardware development, innovation team mentorship, and hands-on embedded systems implementation.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <!-- Experience 1 -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">Core Member – IITD-RJIT Innovation Club</h3>
+                  <div class="org-name">Rustamji Institute of Technology, Gwalior (M.P)</div>
+                </div>
+                <span class="date-pill">Present</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Developed and contributed to IoT and robotics-based projects involving real-time system design and sensor integration.</li>
+                <li>Collaborated in an interdisciplinary engineering team to design, test, benchmark, and optimize embedded system solutions.</li>
+                <li>Conducted hardware debugging sessions and code reviews for upcoming engineering project prototypes.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">Team Member – Team Robolution</h3>
+                  <div class="org-name">Rustamji Institute of Technology, Gwalior (M.P)</div>
+                </div>
+                <span class="date-pill">2024</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Worked on competitive robotics projects focusing on PCB and breadboard circuit design, sensor integration, and signal troubleshooting.</li>
+                <li>Gained extensive hands-on experience in embedded firmware implementation, motor drivers, and hardware chassis fabrication.</li>
+                <li>Represented the institute at inter-college robotics tournaments and symposiums.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">Event Moderator – IEEE MPCON 2026</h3>
+                  <div class="org-name">IEEE Madhya Pradesh Section</div>
+                </div>
+                <span class="date-pill">2026</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Coordinated technical presentations and managed speaker sessions for regional and international researchers.</li>
+                <li>Facilitated Q&A discussions between session chairs, academic authors, and industry professionals.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TECHNICAL SKILLS MATRIX
+         ==================================================================== -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Competencies // Toolchain</span>
+          <h2 class="section-title">Technical Skills Matrix</h2>
+          <p class="section-subtitle">
+            A comprehensive overview of programming languages, hardware architectures, and engineering software utilized in my development workflow.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Card 1: Hardware & Microcontrollers -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap">⚡</div>
+              <h3 class="skill-category-title">Electronics & Hardware</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">ESP32 (Wi-Fi/BLE/SoC)</span>
+                  <span class="skill-pct">92%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 92%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Arduino Ecosystem</span>
+                  <span class="skill-pct">95%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 95%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Circuit Design & Schematics</span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Sensor & Relay Integration</span>
+                  <span class="skill-pct">94%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 94%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Hardware Troubleshooting</span>
+                  <span class="skill-pct">90%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Programming & Protocols -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap">💻</div>
+              <h3 class="skill-category-title">Programming & Firmware</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Python</span>
+                  <span class="skill-pct">85%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Embedded C / C++</span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Real-Time Data Processing</span>
+                  <span class="skill-pct">86%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 86%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">I2C / SPI / UART Busses</span>
+                  <span class="skill-pct">90%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">MQTT & HTTP Networking</span>
+                  <span class="skill-pct">84%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 84%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Tools & EDA Platforms -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap">🛠️</div>
+              <h3 class="skill-category-title">Tools & Simulation</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Arduino IDE</span>
+                  <span class="skill-pct">95%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 95%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Proteus Design Suite</span>
+                  <span class="skill-pct">82%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 82%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">VS Code</span>
+                  <span class="skill-pct">90%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">MATLAB (Basic)</span>
+                  <span class="skill-pct">70%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-name">Git & Version Control</span>
+                  <span class="skill-pct">80%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT & TERMINAL DIRECT CONNECT
+         ==================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Direct Comms // Let's Build Together</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">
+            Seeking opportunities in IoT, embedded systems firmware, and robotics engineering. Reach out for collaborations, internships, or technical inquiries.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Direct Channels & Instant Copy -->
+          <div class="contact-info-col">
+            <div class="direct-channels-grid">
+              <!-- Email Card -->
+              <div class="channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">✉️</div>
+                  <div class="channel-text">
+                    <span class="channel-label">Email Address</span>
+                    <span class="channel-value">sagardhadke33@gmail.com</span>
+                  </div>
+                </div>
+                <button class="copy-btn-action" data-copy-target="sagardhadke33@gmail.com" title="Copy email address">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone Card -->
+              <div class="channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">📞</div>
+                  <div class="channel-text">
+                    <span class="channel-label">Telephone</span>
+                    <span class="channel-value">+91 79748 21335</span>
+                  </div>
+                </div>
+                <button class="copy-btn-action" data-copy-target="+91-7974821335" title="Copy phone number">
+                  Copy
+                </button>
+              </div>
+
+              <!-- LinkedIn Card -->
+              <a href="https://linkedin.com/in/sagarrdhadke" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">💼</div>
+                  <div class="channel-text">
+                    <span class="channel-label">Professional Network</span>
+                    <span class="channel-value">linkedin.com/in/sagarrdhadke</span>
+                  </div>
+                </div>
+                <span class="copy-btn-action">Visit ↗</span>
+              </a>
+
+              <!-- GitHub Card -->
+              <a href="https://github.com/sagarrdhadke" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">🐙</div>
+                  <div class="channel-text">
+                    <span class="channel-label">Source Code Repositories</span>
+                    <span class="channel-value">github.com/sagarrdhadke</span>
+                  </div>
+                </div>
+                <span class="copy-btn-action">Visit ↗</span>
+              </a>
+
+              <!-- Location Card -->
+              <div class="channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">📍</div>
+                  <div class="channel-text">
+                    <span class="channel-label">Base Location</span>
+                    <span class="channel-value">Indore & Gwalior, Madhya Pradesh, India</span>
+                  </div>
+                </div>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--cyan-core);">IST (UTC+5:30)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Message Form -->
+          <div class="contact-form-card">
+            <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin-bottom: 20px; color: #fff;">
+              Transmit a Message
+            </h3>
+            <form id="contact-form">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Sender Name / Organization</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="e.g. John Doe / Tech Labs" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="e.g. contact@example.com" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Topic / Opportunity</label>
+                <input type="text" id="contact-subject" class="form-input" placeholder="e.g. IoT Internship / Project Collaboration" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Signal Payload (Message)</label>
+                <textarea id="contact-message" class="form-textarea" placeholder="Describe your inquiry or engineering requirements..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;" id="contact-submit-btn">
+                <span>Send Transmission</span>
+                <span>⚡</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FOOTER
+         ==================================================================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="brand-chip" style="width: 32px; height: 32px; font-size: 14px; margin-bottom: 8px;">SRD</div>
+            <h4 style="font-family: var(--font-heading); font-size: 16px; color: #fff;">Sagar Ramesh Dhadke</h4>
+            <p style="color: var(--text-muted); font-size: 13px;">IoT Engineer & Robotics Developer • B.Tech ECE, RJIT</p>
+          </div>
+
+          <div class="footer-socials">
+            <a href="https://github.com/sagarrdhadke" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">🐙</a>
+            <a href="https://linkedin.com/in/sagarrdhadke" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">💼</a>
+            <a href="mailto:sagardhadke33@gmail.com" class="social-link" title="Email">✉️</a>
+            <a href="tel:+917974821335" class="social-link" title="Phone">📞</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>
+            © 2026 Sagar Ramesh Dhadke. Built with pure HTML5, CSS3 & JavaScript.
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--cyan-core);">
+            Designed for GitHub Pages & high-performance hardware portfolios.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- End .content-wrapper -->
+
+  <!-- ====================================================================
+       PROJECT DEEP DIVE MODAL
+       ==================================================================== -->
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Modal">✕</button>
+      <img src="assets/weather_station.jpg" alt="Project Overview" class="modal-header-img" id="modal-img">
+      
+      <div class="modal-content-body">
+        <div class="modal-meta-row">
+          <span class="status-beacon" id="modal-badge">IoT Hardware</span>
+        </div>
+
+        <h3 class="modal-project-title" id="modal-title">Project Title</h3>
+        <p class="modal-desc-full" id="modal-desc">Detailed engineering architecture.</p>
+
+        <h4 style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 12px; color: #fff;">
+          Hardware Architecture & Specifications
+        </h4>
+        <table class="modal-specs-table">
+          <tbody id="modal-specs-body">
+            <!-- Dynamic specs inserted by JS -->
+          </tbody>
+        </table>
+
+        <h4 style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 12px; color: #fff;">
+          Embedded Firmware Architecture (Preview)
+        </h4>
+        <pre class="modal-code-preview"><code id="modal-code-block">// Code snippet</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       TOAST NOTIFICATION
+       ==================================================================== -->
+  <div class="toast-notice" id="toast-notice">
+    <span>⚡</span>
+    <span id="toast-message">Notification message</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
