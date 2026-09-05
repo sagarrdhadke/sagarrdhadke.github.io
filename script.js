@@ -666,29 +666,72 @@ function initContactAndClipboard() {
     });
   });
 
-  // Contact Form
+  // Contact Form (Real Email Dispatch via FormSubmit API)
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const sendBtn = contactForm.querySelector('button[type="submit"]');
       const originalText = sendBtn.innerHTML;
 
-      sendBtn.innerHTML = `<span>Transmitting Signal...</span>`;
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const subjectInput = document.getElementById('contact-subject');
+      const messageInput = document.getElementById('contact-message');
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const subject = subjectInput ? subjectInput.value.trim() : 'Portfolio Inquiry';
+      const message = messageInput ? messageInput.value.trim() : '';
+
+      if (!name || !email || !message) {
+        showToast("Please fill in all required fields.");
+        return;
+      }
+
+      sendBtn.innerHTML = `<span>Transmitting Signal... ⚡</span>`;
       sendBtn.disabled = true;
       playTechTone(500, 0.1);
 
-      setTimeout(() => {
-        showToast("Message Transmitted! Thank you for reaching out, Sagar will respond promptly.");
-        contactForm.reset();
-        sendBtn.innerHTML = `<span>Transmission Complete ✓</span>`;
-        sendBtn.disabled = false;
-        playTechTone(850, 0.15);
+      try {
+        const payload = {
+          name: name,
+          email: email,
+          _subject: `[Portfolio Signal] ${subject} - from ${name}`,
+          message: message,
+          _captcha: "false"
+        };
 
+        const response = await fetch('https://formsubmit.co/ajax/sagardhadke33@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          showToast("Transmission Delivered! Your message was sent directly to Sagar's inbox.");
+          contactForm.reset();
+          sendBtn.innerHTML = `<span>Transmission Complete ✓</span>`;
+          playTechTone(850, 0.15);
+        } else {
+          throw new Error("FormSubmit server returned error");
+        }
+      } catch (err) {
+        console.warn("Direct API dispatch failed, opening mailto fallback:", err);
+        // Mailto fallback
+        const mailtoUri = `mailto:sagardhadke33@gmail.com?subject=${encodeURIComponent('[Portfolio] ' + subject)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+        window.location.href = mailtoUri;
+        showToast("Opening email client to deliver your transmission...");
+        sendBtn.innerHTML = `<span>Sent via Email Client ✓</span>`;
+      } finally {
+        sendBtn.disabled = false;
         setTimeout(() => {
           sendBtn.innerHTML = originalText;
-        }, 3000);
-      }, 1200);
+        }, 4000);
+      }
     });
   }
 }
