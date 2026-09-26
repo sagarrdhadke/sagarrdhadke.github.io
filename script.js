@@ -1,11 +1,11 @@
 /* ==========================================================================
-   SAGAR RAMESH DHADKE - EXECUTIVE PORTFOLIO SCRIPT & TELEMETRY ENGINE
+   SAGAR RAMESH DHADKE - CYBER-PHYSICAL ENGINE & TELEMETRY DASHBOARD
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   initParticleMesh();
   initTypingEffect();
-  initTelemetryGraphAndControls();
+  initTelemetryLab();
   initProjectsFilterAndModal();
   initResumeModal();
   initContactAndClipboard();
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. SUBTLE BACKGROUND PARTICLE MESH
+   1. CYBER PARTICLE MESH BACKGROUND
    ========================================================================== */
 function initParticleMesh() {
   const canvas = document.getElementById('circuit-canvas');
@@ -21,7 +21,7 @@ function initParticleMesh() {
   const ctx = canvas.getContext('2d');
 
   let width, height, particles;
-  const mouse = { x: null, y: null, radius: 120 };
+  const mouse = { x: null, y: null, radius: 140 };
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -31,15 +31,15 @@ function initParticleMesh() {
 
   function createParticles() {
     particles = [];
-    const count = Math.floor((width * height) / 22000);
+    const count = Math.floor((width * height) / 18000);
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 1.5 + 0.8,
-        baseAlpha: Math.random() * 0.3 + 0.15
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        radius: Math.random() * 1.8 + 1,
+        baseAlpha: Math.random() * 0.35 + 0.15
       });
     }
   }
@@ -71,7 +71,7 @@ function initParticleMesh() {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(59, 130, 246, ${p.baseAlpha})`;
+      ctx.fillStyle = `rgba(0, 242, 254, ${p.baseAlpha})`;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j++) {
@@ -80,12 +80,12 @@ function initParticleMesh() {
         const dy = p.y - p2.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 100) {
+        if (dist < 110) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(59, 130, 246, ${0.12 * (1 - dist / 100)})`;
-          ctx.lineWidth = 0.6;
+          ctx.strokeStyle = `rgba(0, 242, 254, ${0.14 * (1 - dist / 110)})`;
+          ctx.lineWidth = 0.7;
           ctx.stroke();
         }
       }
@@ -98,8 +98,8 @@ function initParticleMesh() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(6, 182, 212, ${0.25 * (1 - mDist / mouse.radius)})`;
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = `rgba(16, 185, 129, ${0.3 * (1 - mDist / mouse.radius)})`;
+          ctx.lineWidth = 1;
           ctx.stroke();
         }
       }
@@ -112,7 +112,7 @@ function initParticleMesh() {
 }
 
 /* ==========================================================================
-   2. EXECUTIVE ROLE TYPING EFFECT
+   2. DYNAMIC TYPING TITLE EFFECT
    ========================================================================== */
 function initTypingEffect() {
   const target = document.getElementById('hero-typing-role');
@@ -159,28 +159,39 @@ function initTypingEffect() {
 }
 
 /* ==========================================================================
-   3. REAL-TIME SCADA TELEMETRY GRAPH & ESP32 SIMULATOR
+   3. ENHANCED ESP32 TELEMETRY & PHOSPHOR OSCILLOSCOPE LAB
    ========================================================================== */
-function initTelemetryGraphAndControls() {
+function initTelemetryLab() {
   const graphCanvas = document.getElementById('telemetry-canvas');
+  
+  // Sliders
   const tempSlider = document.getElementById('temp-slider');
-  const tempVal = document.getElementById('temp-val');
   const humSlider = document.getElementById('hum-slider');
-  const humVal = document.getElementById('hum-val');
   const soilSlider = document.getElementById('soil-slider');
-  const soilVal = document.getElementById('soil-val');
   const gasSlider = document.getElementById('gas-slider');
-  const gasVal = document.getElementById('gas-val');
 
+  // Gauge Elements
+  const gaugeTempFill = document.getElementById('gauge-temp-fill');
+  const gaugeHumFill = document.getElementById('gauge-hum-fill');
+  const gaugeSoilFill = document.getElementById('gauge-soil-fill');
+  const gaugeGasFill = document.getElementById('gauge-gas-fill');
+
+  const gaugeTempText = document.getElementById('gauge-temp-val');
+  const gaugeHumText = document.getElementById('gauge-hum-val');
+  const gaugeSoilText = document.getElementById('gauge-soil-val');
+  const gaugeGasText = document.getElementById('gauge-gas-val');
+
+  // Actuators
   const clapBtn = document.getElementById('actuator-clap');
   const ledToggle = document.getElementById('actuator-led');
   const consoleOutput = document.getElementById('console-output');
   const clearBtn = document.getElementById('clear-console-btn');
 
   let isLedOn = false;
+  const CIRCUMFERENCE = 176; // 2 * pi * 28
 
   // Real-time graph history buffers
-  const maxPoints = 40;
+  const maxPoints = 50;
   const tempData = new Array(maxPoints).fill(26.4);
   const humData = new Array(maxPoints).fill(54);
   const gasData = new Array(maxPoints).fill(145);
@@ -188,67 +199,98 @@ function initTelemetryGraphAndControls() {
   let gCtx = null;
   if (graphCanvas) {
     gCtx = graphCanvas.getContext('2d');
-    graphCanvas.width = graphCanvas.offsetWidth || 500;
-    graphCanvas.height = 110;
+    graphCanvas.width = graphCanvas.offsetWidth || 520;
+    graphCanvas.height = 120;
   }
 
-  function drawTelemetryGraph() {
+  function drawOscilloscope() {
     if (!gCtx || !graphCanvas) return;
     const w = graphCanvas.width = graphCanvas.offsetWidth;
-    const h = graphCanvas.height = 110;
+    const h = graphCanvas.height = 120;
 
     gCtx.clearRect(0, 0, w, h);
 
-    // Draw background grid lines
-    gCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    // Graticule Grid Lines
+    gCtx.strokeStyle = 'rgba(0, 242, 254, 0.08)';
     gCtx.lineWidth = 1;
-    for (let y = 20; y < h; y += 25) {
+    for (let y = 15; y < h; y += 22) {
       gCtx.beginPath();
       gCtx.moveTo(0, y);
       gCtx.lineTo(w, y);
       gCtx.stroke();
     }
+    for (let x = 20; x < w; x += 40) {
+      gCtx.beginPath();
+      gCtx.moveTo(x, 0);
+      gCtx.lineTo(x, h);
+      gCtx.stroke();
+    }
 
-    function renderCurve(data, color, minVal, maxVal) {
+    function renderSignal(data, color, minVal, maxVal, glowColor) {
       gCtx.beginPath();
       gCtx.strokeStyle = color;
-      gCtx.lineWidth = 1.8;
+      gCtx.lineWidth = 2;
+      gCtx.shadowColor = glowColor;
+      gCtx.shadowBlur = 8;
 
       const step = w / (maxPoints - 1);
       for (let i = 0; i < data.length; i++) {
         const normalized = (data[i] - minVal) / (maxVal - minVal);
-        const y = h - (normalized * (h - 20) + 10);
+        const y = h - (normalized * (h - 24) + 12);
         const x = i * step;
         if (i === 0) gCtx.moveTo(x, y);
         else gCtx.lineTo(x, y);
       }
       gCtx.stroke();
+      gCtx.shadowBlur = 0; // reset
     }
 
-    // Render channels
-    renderCurve(tempData, '#06b6d4', 10, 55); // Temp in Cyan
-    renderCurve(humData, '#3b82f6', 15, 100); // Humidity in Blue
-    renderCurve(gasData, '#f59e0b', 0, 1000); // Gas in Amber
+    renderSignal(tempData, '#00f2fe', 10, 55, 'rgba(0, 242, 254, 0.6)');
+    renderSignal(humData, '#3b82f6', 15, 100, 'rgba(59, 130, 246, 0.6)');
+    renderSignal(gasData, '#f59e0b', 0, 1000, 'rgba(245, 158, 11, 0.6)');
   }
 
-  function updateReadouts() {
-    if (tempSlider && tempVal) tempVal.textContent = `${parseFloat(tempSlider.value).toFixed(1)} °C`;
-    if (humSlider && humVal) humVal.textContent = `${humSlider.value} %`;
-    if (soilSlider && soilVal) soilVal.textContent = `${soilSlider.value} %`;
-    if (gasSlider && gasVal) {
-      gasVal.textContent = `${gasSlider.value} PPM`;
-      if (parseInt(gasSlider.value) > 400) {
-        gasVal.style.color = 'var(--rose-accent)';
+  function updateGauges() {
+    const t = parseFloat(tempSlider ? tempSlider.value : 26.4);
+    const h = parseInt(humSlider ? humSlider.value : 54);
+    const s = parseInt(soilSlider ? soilSlider.value : 65);
+    const g = parseInt(gasSlider ? gasSlider.value : 145);
+
+    // Temperature (15 to 50)
+    const tPct = Math.min(Math.max((t - 15) / (50 - 15), 0), 1);
+    if (gaugeTempFill) gaugeTempFill.style.strokeDashoffset = CIRCUMFERENCE - (tPct * CIRCUMFERENCE);
+    if (gaugeTempText) gaugeTempText.textContent = `${t.toFixed(1)}°C`;
+
+    // Humidity (20 to 100)
+    const hPct = Math.min(Math.max((h - 20) / (100 - 20), 0), 1);
+    if (gaugeHumFill) gaugeHumFill.style.strokeDashoffset = CIRCUMFERENCE - (hPct * CIRCUMFERENCE);
+    if (gaugeHumText) gaugeHumText.textContent = `${h}%`;
+
+    // Soil (0 to 100)
+    const sPct = Math.min(Math.max(s / 100, 0), 1);
+    if (gaugeSoilFill) gaugeSoilFill.style.strokeDashoffset = CIRCUMFERENCE - (sPct * CIRCUMFERENCE);
+    if (gaugeSoilText) gaugeSoilText.textContent = `${s}%`;
+
+    // Gas (50 to 1000)
+    const gPct = Math.min(Math.max((g - 50) / (1000 - 50), 0), 1);
+    if (gaugeGasFill) {
+      gaugeGasFill.style.strokeDashoffset = CIRCUMFERENCE - (gPct * CIRCUMFERENCE);
+      if (g > 400) {
+        gaugeGasFill.style.stroke = 'var(--neon-rose)';
       } else {
-        gasVal.style.color = 'var(--cyan-accent)';
+        gaugeGasFill.style.stroke = 'var(--neon-amber)';
       }
+    }
+    if (gaugeGasText) {
+      gaugeGasText.textContent = `${g}PPM`;
+      gaugeGasText.style.color = g > 400 ? 'var(--neon-rose)' : '#fff';
     }
   }
 
   [tempSlider, humSlider, soilSlider, gasSlider].forEach(slider => {
     if (slider) {
       slider.addEventListener('input', () => {
-        updateReadouts();
+        updateGauges();
       });
     }
   });
@@ -264,7 +306,7 @@ function initTelemetryGraphAndControls() {
       humSlider.value = 52;
       soilSlider.value = 65;
       gasSlider.value = 140;
-      updateReadouts();
+      updateGauges();
       appendLog('SYS_CONFIG', 'Preset loaded: Nominal Lab Ambient Profile');
     });
   }
@@ -275,15 +317,15 @@ function initTelemetryGraphAndControls() {
       humSlider.value = 94;
       soilSlider.value = 88;
       gasSlider.value = 115;
-      updateReadouts();
+      updateGauges();
       appendLog('ENV_ALERT', 'Precipitation threshold met. Storm duty-cycle active.', 'log-warn');
     });
   }
 
   if (presetGas) {
     presetGas.addEventListener('click', () => {
-      gasSlider.value = 760;
-      updateReadouts();
+      gasSlider.value = 780;
+      updateGauges();
       appendLog('HAZARD_MQ2', 'CRITICAL: Combustible gas detected (>750 PPM)! Audible alarm active.', 'log-alarm');
     });
   }
@@ -292,7 +334,7 @@ function initTelemetryGraphAndControls() {
   if (clapBtn) {
     clapBtn.addEventListener('click', () => {
       clapBtn.classList.add('active');
-      appendLog('INT_SOUND', 'Acoustic waveform matched: 86.4 dB. Relay state pulsed.', 'log-warn');
+      appendLog('INT_SOUND', 'Acoustic waveform matched: 86.4 dB. Relay state pulsed HIGH.', 'log-warn');
       setTimeout(() => {
         clapBtn.classList.remove('active');
       }, 1500);
@@ -335,10 +377,10 @@ function initTelemetryGraphAndControls() {
     }
   }
 
-  // Update telemetry data buffers periodically
+  // Periodic wave buffer update
   setInterval(() => {
-    const t = parseFloat(tempSlider ? tempSlider.value : 26.4) + (Math.random() - 0.5) * 0.3;
-    const h = parseInt(humSlider ? humSlider.value : 54) + Math.floor((Math.random() - 0.5) * 1.5);
+    const t = parseFloat(tempSlider ? tempSlider.value : 26.4) + (Math.random() - 0.5) * 0.4;
+    const h = parseInt(humSlider ? humSlider.value : 54) + Math.floor((Math.random() - 0.5) * 2);
     const g = parseInt(gasSlider ? gasSlider.value : 145);
 
     tempData.shift();
@@ -350,13 +392,15 @@ function initTelemetryGraphAndControls() {
     gasData.shift();
     gasData.push(g);
 
-    drawTelemetryGraph();
-  }, 400);
+    drawOscilloscope();
+  }, 350);
 
-  // Initial stream logs
-  setTimeout(() => appendLog('SYSTEM', 'ESP-WROOM-32 booting... Frequency: 240MHz Xtensa LX6'), 200);
-  setTimeout(() => appendLog('WIFI', 'Connected to AP "RJIT_EMBEDDED_LAB" (RSSI: -46dBm)'), 700);
-  setTimeout(() => appendLog('SENSORS', 'DHT22, Soil Probe, Electret Mic & MQ-2 calibrated OK'), 1200);
+  updateGauges();
+
+  // Initial logs
+  setTimeout(() => appendLog('SYSTEM', 'ESP-WROOM-32 booting... Frequency: 240MHz Dual-Core Xtensa'), 200);
+  setTimeout(() => appendLog('WIFI', 'Connected to AP "RJIT_CYBER_LAB" (RSSI: -44dBm)'), 700);
+  setTimeout(() => appendLog('SENSORS', 'DHT22, Soil Probe, Sound Mic & MQ-2 calibrated OK'), 1200);
   setTimeout(() => appendLog('TELEMETRY', 'T: 26.4°C | H: 54% | Soil: 65% | Gas: 145 PPM | FreeHeap: 184KB'), 1800);
 
   // Periodic heartbeat
@@ -633,7 +677,7 @@ function initProjectsFilterAndModal() {
 }
 
 /* ==========================================================================
-   5. INTERACTIVE RESUME MODAL & PRINT HANDLER
+   5. RESUME / CV VIEWER MODAL
    ========================================================================== */
 function initResumeModal() {
   const resumeModal = document.getElementById('resume-modal');
@@ -675,7 +719,7 @@ function initResumeModal() {
 }
 
 /* ==========================================================================
-   6. CONTACT ACTIONS & REAL-TIME EMAIL DISPATCH
+   6. CONTACT & WEB3FORMS DISPATCH ENGINE
    ========================================================================== */
 function initContactAndClipboard() {
   const toast = document.getElementById('toast-notice');
@@ -721,18 +765,16 @@ function initContactAndClipboard() {
         return;
       }
 
-      // If running locally as a raw file (file://), browsers block AJAX with CORS 'null origin'.
-      // In that case, we allow the native form POST to navigate directly to Web3Forms without CORS blockage!
+      // If running on local file system (file://), standard form POST bypasses CORS
       if (window.location.protocol === 'file:') {
         const sendBtn = contactForm.querySelector('button[type="submit"]');
         if (sendBtn) {
           sendBtn.innerHTML = `<span>Transmitting via Web3Forms... ⚡</span>`;
         }
-        // Let standard form POST proceed naturally to Web3Forms
         return true;
       }
 
-      // If running on a live web server or GitHub Pages (http/https), use smooth in-page AJAX
+      // If on live web server or GitHub Pages (http/https), use smooth AJAX
       e.preventDefault();
       const sendBtn = contactForm.querySelector('button[type="submit"]');
       const originalText = sendBtn.innerHTML;
@@ -816,7 +858,7 @@ function initScrollSpyAndNav() {
       navLinksContainer.style.top = '72px';
       navLinksContainer.style.left = '0';
       navLinksContainer.style.width = '100%';
-      navLinksContainer.style.background = 'rgba(7, 9, 14, 0.98)';
+      navLinksContainer.style.background = 'rgba(4, 7, 16, 0.98)';
       navLinksContainer.style.padding = '20px';
       navLinksContainer.style.borderBottom = '1px solid var(--border-subtle)';
     });
