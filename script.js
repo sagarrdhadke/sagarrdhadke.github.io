@@ -71,7 +71,7 @@ function initParticleMesh() {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 242, 254, ${p.baseAlpha})`;
+      ctx.fillStyle = `rgba(96, 165, 250, ${p.baseAlpha * 0.7})`;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j++) {
@@ -84,7 +84,7 @@ function initParticleMesh() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(0, 242, 254, ${0.14 * (1 - dist / 110)})`;
+          ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - dist / 110)})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -211,7 +211,7 @@ function initTelemetryLab() {
     gCtx.clearRect(0, 0, w, h);
 
     // Graticule Grid Lines
-    gCtx.strokeStyle = 'rgba(0, 242, 254, 0.08)';
+    gCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
     gCtx.lineWidth = 1;
     for (let y = 15; y < h; y += 22) {
       gCtx.beginPath();
@@ -245,9 +245,9 @@ function initTelemetryLab() {
       gCtx.shadowBlur = 0; // reset
     }
 
-    renderSignal(tempData, '#00f2fe', 10, 55, 'rgba(0, 242, 254, 0.6)');
-    renderSignal(humData, '#3b82f6', 15, 100, 'rgba(59, 130, 246, 0.6)');
-    renderSignal(gasData, '#f59e0b', 0, 1000, 'rgba(245, 158, 11, 0.6)');
+    renderSignal(tempData, '#60a5fa', 10, 55, 'rgba(96, 165, 250, 0.45)');
+    renderSignal(humData, '#10b981', 15, 100, 'rgba(16, 185, 129, 0.45)');
+    renderSignal(gasData, '#f59e0b', 0, 1000, 'rgba(245, 158, 11, 0.45)');
   }
 
   function updateGauges() {
@@ -855,12 +855,14 @@ function initScrollSpyAndNav() {
       navLinksContainer.style.display = isVisible ? 'none' : 'flex';
       navLinksContainer.style.flexDirection = 'column';
       navLinksContainer.style.position = 'absolute';
-      navLinksContainer.style.top = '72px';
-      navLinksContainer.style.left = '0';
-      navLinksContainer.style.width = '100%';
-      navLinksContainer.style.background = 'rgba(4, 7, 16, 0.98)';
+      navLinksContainer.style.top = '76px';
+      navLinksContainer.style.left = '16px';
+      navLinksContainer.style.right = '16px';
+      navLinksContainer.style.width = 'auto';
+      navLinksContainer.style.borderRadius = '16px';
+      navLinksContainer.style.background = 'rgba(17, 19, 25, 0.98)';
       navLinksContainer.style.padding = '20px';
-      navLinksContainer.style.borderBottom = '1px solid var(--border-subtle)';
+      navLinksContainer.style.border = '1px solid rgba(255, 255, 255, 0.08)';
     });
 
     navLinks.forEach(l => {

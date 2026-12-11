@@ -67,11 +67,12 @@
     </nav>
 
     <!-- ====================================================================
-         HERO SECTION (HOLOGRAPHIC AVATAR & GLOW)
+         HERO SECTION (SLEEK BENTO GRID)
          ==================================================================== -->
     <section class="hero-section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
+      <div class="container hero-bento-grid">
+        <!-- Bento Tile 1: Main Intro -->
+        <div class="bento-card hero-bento-main">
           <div class="status-pill">
             <span class="pulse-dot"></span>
             <span>AVAILABLE FOR IOT & EMBEDDED ENGINEERING ROLES</span>
@@ -103,51 +104,56 @@
               <span>Direct Comms</span>
             </a>
           </div>
-
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <div class="metric-number">06<span>+</span></div>
-              <div class="metric-label">Engineered Systems</div>
-            </div>
-            <div class="metric-item">
-              <div class="metric-number">02<span>x</span></div>
-              <div class="metric-label">IIT Patna Medals</div>
-            </div>
-            <div class="metric-item">
-              <div class="metric-number">2027</div>
-              <div class="metric-label">RJIT B.Tech ECE</div>
-            </div>
-          </div>
         </div>
 
-        <div class="hero-visual">
+        <!-- Bento Tile 2: Portrait Card -->
+        <div class="bento-card hero-bento-visual">
           <div class="avatar-hologram-frame">
-            <span class="cyber-corner cyber-corner-tl"></span>
-            <span class="cyber-corner cyber-corner-tr"></span>
-            <span class="cyber-corner cyber-corner-bl"></span>
-            <span class="cyber-corner cyber-corner-br"></span>
-
-            <!-- Floating 3D Trophy Badge -->
             <div class="floating-badge-top">
               <span>🏆</span>
-              <div style="font-family: var(--font-heading); font-size: 11px; font-weight: 700; color: #fbbf24;">
-                IIT Patna Double Medalist
-              </div>
+              <span>IIT Patna 2x Medalist</span>
             </div>
 
             <div class="avatar-img-inner">
               <img src="assets/sagar_profile.jpg" alt="Sagar Ramesh Dhadke - Electronics & IoT Engineer" class="avatar-img" id="hero-avatar-img">
             </div>
 
-            <!-- Floating 3D Verified Badge -->
             <div class="floating-badge-bottom">
-              <div style="width: 28px; height: 28px; border-radius: 6px; background: rgba(0, 242, 254, 0.15); display: flex; align-items: center; justify-content: center; color: var(--neon-cyan); font-size: 14px;">⚡</div>
+              <div class="badge-icon-box">⚡</div>
               <div>
                 <div class="badge-text-title">Sagar Ramesh Dhadke</div>
                 <div class="badge-text-sub">B.Tech ECE • RJIT Gwalior</div>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Bento Tiles 3-5: Key Metrics Strip -->
+        <div class="bento-card hero-metric-card">
+          <div class="metric-top">
+            <div class="metric-number">06<span>+</span></div>
+            <span class="metric-pill">Hardware & Cloud</span>
+          </div>
+          <div class="metric-label">Engineered Systems</div>
+          <div class="metric-sub">ESP32 telemetry, UAV avionics, and autonomous bots</div>
+        </div>
+
+        <div class="bento-card hero-metric-card">
+          <div class="metric-top">
+            <div class="metric-number">02<span>x</span></div>
+            <span class="metric-pill metric-pill-amber">CELESTA 2024</span>
+          </div>
+          <div class="metric-label">IIT Patna Medals</div>
+          <div class="metric-sub">2nd Prize Line Follower & 3rd Prize RC Boat</div>
+        </div>
+
+        <div class="bento-card hero-metric-card">
+          <div class="metric-top">
+            <div class="metric-number">2027</div>
+            <span class="metric-pill metric-pill-emerald">NITTTR Intern</span>
+          </div>
+          <div class="metric-label">RJIT B.Tech ECE</div>
+          <div class="metric-sub">IoT & Embedded training at NITTTR Bhopal</div>
         </div>
       </div>
     </section>
@@ -196,70 +202,58 @@
             </ul>
           </div>
 
-          <!-- Right: Technical Matrix Specs -->
-          <div class="about-card">
-            <h3 class="card-title">Technical Domain Specifications</h3>
-
-            <div class="specs-stack">
-              <div class="spec-group">
-                <div class="spec-header">Microcontrollers & Silicon Architectures</div>
-                <div class="spec-pills">
-                  <span class="spec-pill">ESP32 Dual-Core (Xtensa LX6)</span>
-                  <span class="spec-pill">Arduino AVR (ATmega328P)</span>
-                  <span class="spec-pill">STM32 / F405 Avionics</span>
-                  <span class="spec-pill">GPIO Interrupt Handlers</span>
-                </div>
+          <!-- Right: Technical Matrix Bento Sub-Grid -->
+          <div class="specs-bento-grid">
+            <div class="about-card spec-bento-cell">
+              <div class="spec-header">Microcontrollers & Silicon</div>
+              <div class="spec-pills">
+                <span class="spec-pill">ESP32 Dual-Core (Xtensa LX6)</span>
+                <span class="spec-pill">Arduino AVR (ATmega328P)</span>
+                <span class="spec-pill">STM32 / F405 Avionics</span>
+                <span class="spec-pill">GPIO Interrupt Handlers</span>
               </div>
+            </div>
 
-              <div class="spec-group">
-                <div class="spec-header">Protocols & Communication Buses</div>
-                <div class="spec-pills">
-                  <span class="spec-pill">I2C (Inter-Integrated Circuit)</span>
-                  <span class="spec-pill">SPI High-Speed Bus</span>
-                  <span class="spec-pill">UART Serial</span>
-                  <span class="spec-pill">Wi-Fi (802.11 b/g/n)</span>
-                  <span class="spec-pill">BLE / Bluetooth</span>
-                  <span class="spec-pill">MQTT over TLS</span>
-                  <span class="spec-pill">HTTP REST APIs</span>
-                </div>
+            <div class="about-card spec-bento-cell">
+              <div class="spec-header">Protocols & Communication Buses</div>
+              <div class="spec-pills">
+                <span class="spec-pill">I2C</span>
+                <span class="spec-pill">SPI</span>
+                <span class="spec-pill">UART Serial</span>
+                <span class="spec-pill">Wi-Fi (802.11 b/g/n)</span>
+                <span class="spec-pill">BLE</span>
+                <span class="spec-pill">MQTT over TLS</span>
+                <span class="spec-pill">HTTP REST APIs</span>
               </div>
+            </div>
 
-              <div class="spec-group">
-                <div class="spec-header">Sensors, Actuators & Power Design</div>
-                <div class="spec-pills">
-                  <span class="spec-pill">DHT22 Environmental</span>
-                  <span class="spec-pill">MQ-2 Gas / Smoke Sensors</span>
-                  <span class="spec-pill">Capacitive Moisture</span>
-                  <span class="spec-pill">TCRT5000 Optical Arrays</span>
-                  <span class="spec-pill">Optoisolated Relays</span>
-                  <span class="spec-pill">Brushless ESCs & Servos</span>
-                  <span class="spec-pill">Deep-Sleep Duty Cycling</span>
-                </div>
+            <div class="about-card spec-bento-cell">
+              <div class="spec-header">Sensors, Actuators & Power</div>
+              <div class="spec-pills">
+                <span class="spec-pill">DHT22 Environmental</span>
+                <span class="spec-pill">MQ-2 Gas / Smoke</span>
+                <span class="spec-pill">Capacitive Moisture</span>
+                <span class="spec-pill">TCRT5000 Optical Arrays</span>
+                <span class="spec-pill">Optoisolated Relays</span>
+                <span class="spec-pill">Brushless ESCs & Servos</span>
               </div>
+            </div>
 
-              <div class="spec-group">
-                <div class="spec-header">Programming & Simulation Toolchain</div>
-                <div class="spec-pills">
-                  <span class="spec-pill">Python</span>
-                  <span class="spec-pill">Java</span>
-                  <span class="spec-pill">C (Learning)</span>
-                  <span class="spec-pill">C++ (Learning)</span>
-                  <span class="spec-pill">Arduino IDE</span>
-                  <span class="spec-pill">Proteus</span>
-                  <span class="spec-pill">MATLAB (Basic)</span>
-                  <span class="spec-pill">VS Code</span>
-                  <span class="spec-pill">Git</span>
-                </div>
-              </div>
-
-              <div class="spec-group">
-                <div class="spec-header">Core Engineering Skills</div>
-                <div class="spec-pills">
-                  <span class="spec-pill">Circuit Design</span>
-                  <span class="spec-pill">Troubleshooting</span>
-                  <span class="spec-pill">Real-Time Data Processing</span>
-                  <span class="spec-pill">Hardware-Software Co-Design</span>
-                </div>
+            <div class="about-card spec-bento-cell">
+              <div class="spec-header">Programming, Tools & Core Skills</div>
+              <div class="spec-pills">
+                <span class="spec-pill">Python</span>
+                <span class="spec-pill">Java</span>
+                <span class="spec-pill">C (Learning)</span>
+                <span class="spec-pill">C++ (Learning)</span>
+                <span class="spec-pill">Arduino IDE</span>
+                <span class="spec-pill">Proteus</span>
+                <span class="spec-pill">MATLAB (Basic)</span>
+                <span class="spec-pill">VS Code</span>
+                <span class="spec-pill">Git</span>
+                <span class="spec-pill">Circuit Design</span>
+                <span class="spec-pill">Troubleshooting</span>
+                <span class="spec-pill">Real-Time Data Processing</span>
               </div>
             </div>
           </div>
@@ -273,10 +267,10 @@
     <section class="lab-section" id="dashboard">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Interactive Simulation // Cyber Telemetry</span>
+          <span class="section-tag">Interactive Simulation // Telemetry</span>
           <h2 class="section-title">ESP32 Live Telemetry & Oscilloscope Lab</h2>
           <p class="section-subtitle">
-            Real-time telemetry stream simulating an active ESP-WROOM-32 edge node with animated circular SVG digital gauges and a phosphor-cyan oscilloscope.
+            Real-time telemetry stream simulating an active ESP-WROOM-32 edge node with animated circular SVG gauges and a live multi-channel oscilloscope.
           </p>
         </div>
 
@@ -304,10 +298,10 @@
               <!-- Phosphor-Cyan Oscilloscope -->
               <div class="graph-container">
                 <div class="graph-header">
-                  <span>REAL-TIME SENSOR OSCILLOSCOPE (PHOSPHOR SWEEP)</span>
+                  <span>REAL-TIME SENSOR OSCILLOSCOPE</span>
                   <div class="graph-legend">
-                    <div class="legend-item"><span class="legend-dot" style="background: #00f2fe;"></span> Temp</div>
-                    <div class="legend-item"><span class="legend-dot" style="background: #3b82f6;"></span> Humidity</div>
+                    <div class="legend-item"><span class="legend-dot" style="background: #60a5fa;"></span> Temp</div>
+                    <div class="legend-item"><span class="legend-dot" style="background: #10b981;"></span> Humidity</div>
                     <div class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> Gas PPM</div>
                   </div>
                 </div>
