@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTypingEffect();
   initTelemetryLab();
   initProjectsFilterAndModal();
+  initSpatialShowcase();
   initResumeModal();
   initContactAndClipboard();
   initScrollSpyAndNav();
@@ -71,7 +72,7 @@ function initParticleMesh() {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(96, 165, 250, ${p.baseAlpha * 0.7})`;
+      ctx.fillStyle = `rgba(129, 140, 248, ${p.baseAlpha * 0.75})`;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j++) {
@@ -84,7 +85,7 @@ function initParticleMesh() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - dist / 110)})`;
+          ctx.strokeStyle = `rgba(99, 102, 241, ${0.11 * (1 - dist / 110)})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -245,7 +246,7 @@ function initTelemetryLab() {
       gCtx.shadowBlur = 0; // reset
     }
 
-    renderSignal(tempData, '#60a5fa', 10, 55, 'rgba(96, 165, 250, 0.45)');
+    renderSignal(tempData, '#818cf8', 10, 55, 'rgba(129, 140, 248, 0.5)');
     renderSignal(humData, '#10b981', 15, 100, 'rgba(16, 185, 129, 0.45)');
     renderSignal(gasData, '#f59e0b', 0, 1000, 'rgba(245, 158, 11, 0.45)');
   }
@@ -848,29 +849,141 @@ function initScrollSpyAndNav() {
   });
 
   const mobileBtn = document.getElementById('mobile-nav-btn');
-  const navLinksContainer = document.querySelector('.nav-links');
-  if (mobileBtn && navLinksContainer) {
+  const spatialDock = document.getElementById('spatial-dock');
+  if (mobileBtn && spatialDock) {
     mobileBtn.addEventListener('click', () => {
-      const isVisible = navLinksContainer.style.display === 'flex';
-      navLinksContainer.style.display = isVisible ? 'none' : 'flex';
-      navLinksContainer.style.flexDirection = 'column';
-      navLinksContainer.style.position = 'absolute';
-      navLinksContainer.style.top = '76px';
-      navLinksContainer.style.left = '16px';
-      navLinksContainer.style.right = '16px';
-      navLinksContainer.style.width = 'auto';
-      navLinksContainer.style.borderRadius = '16px';
-      navLinksContainer.style.background = 'rgba(17, 19, 25, 0.98)';
-      navLinksContainer.style.padding = '20px';
-      navLinksContainer.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+      spatialDock.classList.toggle('mobile-open');
     });
 
     navLinks.forEach(l => {
       l.addEventListener('click', () => {
         if (window.innerWidth <= 768) {
-          navLinksContainer.style.display = 'none';
+          spatialDock.classList.remove('mobile-open');
         }
       });
     });
   }
+}
+
+/* ==========================================================================
+   8. INTERACTIVE 3D SPATIAL SHOWCASE ENGINE
+   ========================================================================== */
+function initSpatialShowcase() {
+  // 1. Scroll-linked progress ribbon
+  const progressBar = document.getElementById('scroll-progress-bar');
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
+    progressBar.style.width = `${pct}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  // 2. Smooth 3D perspective mouse tilt
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('[data-tilt-3d]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateX = (-y * 10).toFixed(2);
+        const rotateY = (x * 12).toFixed(2);
+        card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+  }
+
+  // 3. Cursor spotlight sheen across spatial cards
+  document.querySelectorAll('[data-spotlight-glow], .project-card, .achievement-card, .timeline-card, .about-card').forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // 4. Scroll-reveal choreography
+  const revealEls = document.querySelectorAll('.reveal-on-scroll, .project-card, .achievement-card, .timeline-card, .about-card');
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
+
+  // 5. Interactive Project Spotlight Stage
+  const spotlightOrder = ['line_follower', 'rc_boat', 'weather', 'uav_drone', 'sound_detector', 'gas_detector'];
+  let activeIdx = 0;
+
+  const spImg = document.getElementById('spotlight-img');
+  const spBadge = document.getElementById('spotlight-badge');
+  const spCategory = document.getElementById('spotlight-category');
+  const spTitle = document.getElementById('spotlight-title');
+  const spDesc = document.getElementById('spotlight-desc');
+  const spSpec = document.getElementById('spotlight-spec');
+  const spModalBtn = document.getElementById('spotlight-modal-btn');
+  const spPills = document.querySelectorAll('[data-spotlight]');
+  const spPrev = document.getElementById('spotlight-prev');
+  const spNext = document.getElementById('spotlight-next');
+
+  function renderSpotlight(key) {
+    const data = PROJECTS_DATA[key];
+    if (!data) return;
+
+    activeIdx = spotlightOrder.indexOf(key);
+    if (activeIdx === -1) activeIdx = 0;
+
+    if (spImg) spImg.src = data.img;
+    if (spBadge) spBadge.textContent = data.badge;
+    if (spCategory) spCategory.textContent = data.category;
+    if (spTitle) spTitle.textContent = data.title;
+    if (spDesc) spDesc.textContent = data.desc;
+    if (spSpec && data.specs && data.specs.length > 0) {
+      const leadSpec = data.specs[0];
+      spSpec.innerHTML = `<span>${leadSpec.key}</span><strong>${leadSpec.val}</strong>`;
+    }
+    if (spModalBtn) {
+      spModalBtn.setAttribute('data-open-modal', key);
+    }
+
+    spPills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-spotlight') === key);
+    });
+  }
+
+  spPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      renderSpotlight(pill.getAttribute('data-spotlight'));
+    });
+  });
+
+  if (spPrev) {
+    spPrev.addEventListener('click', () => {
+      const prevIdx = (activeIdx - 1 + spotlightOrder.length) % spotlightOrder.length;
+      renderSpotlight(spotlightOrder[prevIdx]);
+    });
+  }
+
+  if (spNext) {
+    spNext.addEventListener('click', () => {
+      const nextIdx = (activeIdx + 1) % spotlightOrder.length;
+      renderSpotlight(spotlightOrder[nextIdx]);
+    });
+  }
+
+  renderSpotlight(spotlightOrder[0]);
 }

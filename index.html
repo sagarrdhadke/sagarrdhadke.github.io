@@ -32,10 +32,14 @@
   <!-- Subtle Cyber Particle Mesh -->
   <canvas id="circuit-canvas"></canvas>
 
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
   <div class="content-wrapper">
 
     <!-- ====================================================================
-         NAVIGATION BAR
+         MINIMAL TOP UTILITY BAR
          ==================================================================== -->
     <nav class="navbar" id="navbar">
       <div class="container nav-container">
@@ -46,15 +50,6 @@
             <span class="brand-role">IoT & Embedded Engineer</span>
           </div>
         </a>
-
-        <ul class="nav-links" id="nav-menu">
-          <li><a href="#about" class="nav-link">Architecture</a></li>
-          <li><a href="#dashboard" class="nav-link">Telemetry Lab</a></li>
-          <li><a href="#projects" class="nav-link">Case Studies</a></li>
-          <li><a href="#achievements" class="nav-link">Honors</a></li>
-          <li><a href="#experience" class="nav-link">Experience</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
 
         <div class="nav-actions">
           <button class="btn btn-secondary btn-sm" data-open-resume id="nav-resume-btn">
@@ -67,93 +62,114 @@
     </nav>
 
     <!-- ====================================================================
-         HERO SECTION (SLEEK BENTO GRID)
+         FLOATING SPATIAL DOCK NAVIGATION
+         ==================================================================== -->
+    <nav class="spatial-dock" id="spatial-dock" aria-label="Primary Section Dock">
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#hero" class="nav-link active">Overview</a></li>
+        <li><a href="#about" class="nav-link">Stack</a></li>
+        <li><a href="#dashboard" class="nav-link">Telemetry Lab</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#achievements" class="nav-link">Honors</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ====================================================================
+         HERO SECTION (INTERACTIVE 3D SPATIAL SHOWCASE)
          ==================================================================== -->
     <section class="hero-section" id="hero">
-      <div class="container hero-bento-grid">
-        <!-- Bento Tile 1: Main Intro -->
-        <div class="bento-card hero-bento-main">
-          <div class="status-pill">
-            <span class="pulse-dot"></span>
-            <span>AVAILABLE FOR IOT & EMBEDDED ENGINEERING ROLES</span>
-          </div>
-
-          <h1 class="hero-title">
-            Hi, I'm <br>
-            <span class="hero-name-gradient">Sagar Ramesh Dhadke</span>
-          </h1>
-
-          <div class="hero-dynamic-role">
-            <span id="hero-typing-role">IoT & Embedded Systems Engineer</span>
-            <span class="typed-cursor"></span>
-          </div>
-
-          <p class="hero-bio">
-            Electronics and Communication Engineering undergraduate at <strong>Rustamji Institute of Technology (RJIT)</strong>. Specializing in hardware-software co-design, real-time sensor processing with <strong>ESP32 & Arduino</strong>, and autonomous robotics with a <strong>double podium victory at IIT Patna CELESTA</strong>.
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary" id="hero-explore-btn">
-              <span>View Case Studies</span>
-              <span>→</span>
-            </a>
-            <button class="btn btn-secondary" data-open-resume id="hero-cv-btn">
-              <span>Inspect CV / Resume</span>
-            </button>
-            <a href="#contact" class="btn btn-outline" id="hero-contact-btn">
-              <span>Direct Comms</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bento Tile 2: Portrait Card -->
-        <div class="bento-card hero-bento-visual">
-          <div class="avatar-hologram-frame">
-            <div class="floating-badge-top">
-              <span>🏆</span>
-              <span>IIT Patna 2x Medalist</span>
+      <div class="container">
+        <div class="hero-spatial-grid">
+          <!-- Left: Oversized Bold Typography -->
+          <div class="hero-spatial-content reveal-on-scroll in-view">
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              <span>AVAILABLE FOR IOT & EMBEDDED ENGINEERING ROLES</span>
             </div>
 
-            <div class="avatar-img-inner">
-              <img src="assets/sagar_profile.jpg" alt="Sagar Ramesh Dhadke - Electronics & IoT Engineer" class="avatar-img" id="hero-avatar-img">
+            <h1 class="hero-title">
+              Engineering <br>
+              <span class="hero-name-gradient">Sagar Ramesh Dhadke</span>
+            </h1>
+
+            <div class="hero-dynamic-role">
+              <span id="hero-typing-role">IoT & Embedded Systems Engineer</span>
+              <span class="typed-cursor"></span>
             </div>
 
-            <div class="floating-badge-bottom">
-              <div class="badge-icon-box">⚡</div>
-              <div>
-                <div class="badge-text-title">Sagar Ramesh Dhadke</div>
-                <div class="badge-text-sub">B.Tech ECE • RJIT Gwalior</div>
+            <p class="hero-bio">
+              Electronics and Communication Engineering undergraduate at <strong>Rustamji Institute of Technology (RJIT)</strong>. Specializing in hardware-software co-design, real-time sensor processing with <strong>ESP32 & Arduino</strong>, and autonomous robotics with a <strong>double podium victory at IIT Patna CELESTA</strong>.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary" id="hero-explore-btn">
+                <span>Explore Spotlight</span>
+                <span>→</span>
+              </a>
+              <button class="btn btn-secondary" data-open-resume id="hero-cv-btn">
+                <span>Inspect CV / Resume</span>
+              </button>
+              <a href="#contact" class="btn btn-outline" id="hero-contact-btn">
+                <span>Direct Comms</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 3D Perspective Portrait Stage -->
+          <div class="hero-spatial-stage">
+            <div class="spatial-card-3d" data-tilt-3d>
+              <div class="spatial-glow-ring" aria-hidden="true"></div>
+
+              <div class="floating-badge-top spatial-layer-z2">
+                <span>🏆</span>
+                <span>IIT Patna 2x Medalist</span>
+              </div>
+
+              <div class="avatar-img-inner">
+                <img src="assets/sagar_profile.jpg" alt="Sagar Ramesh Dhadke - Electronics & IoT Engineer" class="avatar-img" id="hero-avatar-img">
+              </div>
+
+              <div class="floating-badge-bottom spatial-layer-z3">
+                <div class="badge-icon-box">⚡</div>
+                <div>
+                  <div class="badge-text-title">Sagar Ramesh Dhadke</div>
+                  <div class="badge-text-sub">B.Tech ECE • RJIT Gwalior</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Bento Tiles 3-5: Key Metrics Strip -->
-        <div class="bento-card hero-metric-card">
-          <div class="metric-top">
-            <div class="metric-number">06<span>+</span></div>
-            <span class="metric-pill">Hardware & Cloud</span>
+        <!-- Bottom Spatial Metrics Ribbon -->
+        <div class="hero-spatial-metrics">
+          <div class="spatial-metric-tile reveal-on-scroll" data-spotlight-glow>
+            <div class="metric-top">
+              <div class="metric-number">06<span>+</span></div>
+              <span class="metric-pill">Hardware & Cloud</span>
+            </div>
+            <div class="metric-label">Engineered Systems</div>
+            <div class="metric-sub">ESP32 telemetry, UAV avionics & robotics</div>
           </div>
-          <div class="metric-label">Engineered Systems</div>
-          <div class="metric-sub">ESP32 telemetry, UAV avionics, and autonomous bots</div>
-        </div>
 
-        <div class="bento-card hero-metric-card">
-          <div class="metric-top">
-            <div class="metric-number">02<span>x</span></div>
-            <span class="metric-pill metric-pill-amber">CELESTA 2024</span>
+          <div class="spatial-metric-tile reveal-on-scroll" data-spotlight-glow>
+            <div class="metric-top">
+              <div class="metric-number">02<span>x</span></div>
+              <span class="metric-pill metric-pill-amber">CELESTA 2024</span>
+            </div>
+            <div class="metric-label">IIT Patna Medals</div>
+            <div class="metric-sub">2nd Prize Line Follower & 3rd Prize RC Boat</div>
           </div>
-          <div class="metric-label">IIT Patna Medals</div>
-          <div class="metric-sub">2nd Prize Line Follower & 3rd Prize RC Boat</div>
-        </div>
 
-        <div class="bento-card hero-metric-card">
-          <div class="metric-top">
-            <div class="metric-number">2027</div>
-            <span class="metric-pill metric-pill-emerald">NITTTR Intern</span>
+          <div class="spatial-metric-tile reveal-on-scroll" data-spotlight-glow>
+            <div class="metric-top">
+              <div class="metric-number">2027</div>
+              <span class="metric-pill metric-pill-emerald">NITTTR Intern</span>
+            </div>
+            <div class="metric-label">RJIT B.Tech ECE</div>
+            <div class="metric-sub">IoT & Embedded training at NITTTR Bhopal</div>
           </div>
-          <div class="metric-label">RJIT B.Tech ECE</div>
-          <div class="metric-sub">IoT & Embedded training at NITTTR Bhopal</div>
         </div>
       </div>
     </section>
@@ -164,6 +180,7 @@
     <section class="about-section" id="about">
       <div class="container">
         <div class="section-header">
+          <span class="section-index" aria-hidden="true">01</span>
           <span class="section-tag">Engineering Foundation // Core Stack</span>
           <h2 class="section-title">Hardware-Software Co-Design Architecture</h2>
           <p class="section-subtitle">
@@ -267,6 +284,7 @@
     <section class="lab-section" id="dashboard">
       <div class="container">
         <div class="section-header">
+          <span class="section-index" aria-hidden="true">02</span>
           <span class="section-tag">Interactive Simulation // Telemetry</span>
           <h2 class="section-title">ESP32 Live Telemetry & Oscilloscope Lab</h2>
           <p class="section-subtitle">
@@ -300,7 +318,7 @@
                 <div class="graph-header">
                   <span>REAL-TIME SENSOR OSCILLOSCOPE</span>
                   <div class="graph-legend">
-                    <div class="legend-item"><span class="legend-dot" style="background: #60a5fa;"></span> Temp</div>
+                    <div class="legend-item"><span class="legend-dot" style="background: #818cf8;"></span> Temp</div>
                     <div class="legend-item"><span class="legend-dot" style="background: #10b981;"></span> Humidity</div>
                     <div class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> Gas PPM</div>
                   </div>
@@ -440,11 +458,56 @@
     <section class="projects-section" id="projects">
       <div class="container">
         <div class="section-header">
+          <span class="section-index" aria-hidden="true">03</span>
           <span class="section-tag">Case Studies // Hardware Engineering</span>
           <h2 class="section-title">Engineered Systems & Robotics</h2>
           <p class="section-subtitle">
-            A curated portfolio of embedded systems, wireless remote sensing stations, and tournament-grade autonomous machines.
+            Explore featured builds in the interactive 3D Spotlight or filter the complete hardware architecture catalog below.
           </p>
+        </div>
+
+        <!-- Interactive Spatial Project Spotlight Stage -->
+        <div class="spotlight-stage reveal-on-scroll" id="project-spotlight" data-spotlight-glow>
+          <div class="spotlight-visual" data-tilt-3d>
+            <img src="assets/line_follower.jpg" alt="Spotlight Hardware Build" class="spotlight-img" id="spotlight-img">
+            <span class="spotlight-badge" id="spotlight-badge">🥈 2nd Prize @ CELESTA, IIT Patna (2024)</span>
+          </div>
+
+          <div class="spotlight-content">
+            <div class="spotlight-meta-row">
+              <span class="spotlight-category" id="spotlight-category">Autonomous Robotics & Embedded Systems</span>
+              <div class="spotlight-nav-arrows">
+                <button class="spotlight-arrow-btn" id="spotlight-prev" aria-label="Previous Project">←</button>
+                <button class="spotlight-arrow-btn" id="spotlight-next" aria-label="Next Project">→</button>
+              </div>
+            </div>
+
+            <h3 class="spotlight-title" id="spotlight-title">High-Speed Autonomous Line Follower Robot</h3>
+            <p class="spotlight-desc" id="spotlight-desc">
+              Podium-winning autonomous competition racer developed for CELESTA at IIT Patna. Combines an 8-channel infrared reflectance optical array with discrete high-speed PID control loops (250Hz) to achieve millisecond-level steering responses across complex track geometries and acute corner angles.
+            </p>
+
+            <div class="spotlight-spec-highlight" id="spotlight-spec">
+              <span>CONTROL ARCHITECTURE</span>
+              <strong>High-frequency discrete PID loop executing at 250Hz</strong>
+            </div>
+
+            <div class="spotlight-actions">
+              <button class="btn btn-primary" id="spotlight-modal-btn" data-open-modal="line_follower">
+                <span>Inspect Full Architecture</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="spotlight-selector" id="spotlight-selector">
+              <button class="spotlight-pill active" data-spotlight="line_follower">01 Line Follower</button>
+              <button class="spotlight-pill" data-spotlight="rc_boat">02 RC Boat</button>
+              <button class="spotlight-pill" data-spotlight="weather">03 Weather Station</button>
+              <button class="spotlight-pill" data-spotlight="uav_drone">04 UAV Drone</button>
+              <button class="spotlight-pill" data-spotlight="sound_detector">05 Sound System</button>
+              <button class="spotlight-pill" data-spotlight="gas_detector">06 Gas Detector</button>
+            </div>
+          </div>
         </div>
 
         <!-- Filter Tabs -->
@@ -628,6 +691,7 @@
     <section class="achievements-section" id="achievements">
       <div class="container">
         <div class="section-header">
+          <span class="section-index" aria-hidden="true">04</span>
           <span class="section-tag">Competitive Honors // Technical Leadership</span>
           <h2 class="section-title">Awards & Accolades</h2>
           <p class="section-subtitle">
@@ -672,6 +736,7 @@
     <section class="experience-section" id="experience">
       <div class="container">
         <div class="section-header">
+          <span class="section-index" aria-hidden="true">05</span>
           <span class="section-tag">Track Record // Roles & Teams</span>
           <h2 class="section-title">Engineering Experience</h2>
           <p class="section-subtitle">
@@ -758,6 +823,7 @@
     <section class="contact-section" id="contact">
       <div class="container">
         <div class="section-header">
+          <span class="section-index" aria-hidden="true">06</span>
           <span class="section-tag">Direct Communications // Inquiries</span>
           <h2 class="section-title">Get In Touch</h2>
           <p class="section-subtitle">
